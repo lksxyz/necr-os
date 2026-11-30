@@ -26,12 +26,10 @@
 <NoticeBar />
 
 <header class="bar">
-	<a class="wordmark" href="/">NecrOS</a>
+	<a class="wordmark" href="/">NecrOS <span>Archive</span></a>
 	<nav aria-label="Main">
 		{#each links as link (link.href)}
-			<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-				{link.label}
-			</a>
+			<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>
 		{/each}
 	</nav>
 </header>
@@ -74,19 +72,31 @@
 
 	.bar {
 		display: flex;
-		align-items: center;
+		align-items: stretch;
 		justify-content: space-between;
-		height: 64px;
+		min-height: 72px;
+		border-bottom: 1px solid var(--line);
 	}
 
 	.wordmark {
 		display: inline-flex;
 		align-items: center;
+		gap: 10px;
 		min-height: 44px;
 		font-family: var(--font-serif);
 		font-size: 22px;
 		font-weight: 700;
 		text-decoration: none;
+	}
+
+	.wordmark span {
+		padding-left: 10px;
+		border-left: 1px solid var(--control-border);
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 400;
+		letter-spacing: 0.04em;
 	}
 
 	nav {
@@ -103,7 +113,9 @@
 		font-weight: 500;
 		text-decoration: none;
 		border-radius: var(--r-control);
-		transition: color var(--fast) var(--ease);
+		transition:
+			color var(--fast) var(--ease),
+			background-color var(--fast) var(--ease);
 	}
 
 	nav a:hover {
@@ -119,6 +131,39 @@
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
 		text-underline-offset: 6px;
+	}
+
+	.bar nav a {
+		position: relative;
+		border-radius: 0;
+	}
+
+
+	.bar nav a::after {
+		content: '';
+		position: absolute;
+		inset: auto 12px -1px;
+		height: 3px;
+		background: var(--amber);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform var(--base) var(--ease);
+	}
+
+	.bar nav a[aria-current='page'] {
+		text-decoration: none;
+	}
+
+
+	.bar nav a[aria-current='page']::after {
+		transform: scaleX(1);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+
+		.bar nav a:hover::after {
+			transform: scaleX(1);
+		}
 	}
 
 	main {
@@ -182,7 +227,18 @@
 
 	@media (max-width: 560px) {
 		.bar {
-			height: 56px;
+			display: grid;
+			min-height: 0;
+			padding-top: 10px;
+		}
+
+		.wordmark {
+			min-height: 44px;
+		}
+
+		.bar nav {
+			overflow-x: auto;
+			margin-inline: -10px;
 		}
 
 		nav a {

@@ -1,11 +1,10 @@
 <script lang="ts">
+	import ArchiveTimeline from '#lib/ArchiveTimeline.svelte';
 	import CollectionLabel from '#lib/CollectionLabel.svelte';
 	import { osList } from '#lib/os.ts';
 
 	const byYear = [...osList].sort((a, b) => a.year - b.year);
 	const featured = byYear[0];
-	const first = byYear[0];
-	const last = byYear[byYear.length - 1];
 </script>
 
 <svelte:head>
@@ -24,7 +23,7 @@
 			its own screen, sound and serial console.
 		</p>
 		{#if byYear.length > 0}
-			<a class="all" href="/os">Browse all {byYear.length} machines</a>
+			<a class="all" href="/os">Browse the full catalog</a>
 		{/if}
 	</div>
 
@@ -42,19 +41,11 @@
 
 {#if byYear.length > 0}
 	<section class="timeline" aria-labelledby="timeline-title">
-		<h2 id="timeline-title">
-			Laid to rest, <span class="mono">{first.year}</span> to <span class="mono">{last.year}</span>
-		</h2>
-		<ol>
-			{#each byYear as os (os.slug)}
-				<li>
-					<a href="/os/{os.slug}">
-						<span class="year mono">{os.year}</span>
-						<span class="name">{os.name}</span>
-					</a>
-				</li>
-			{/each}
-		</ol>
+		<header class="timeline-head">
+			<h2 id="timeline-title">The collection by decade</h2>
+			<p>Every system boots on its own page.</p>
+		</header>
+		<ArchiveTimeline machines={byYear} />
 	</section>
 {:else}
 	<section class="empty" role="status">
@@ -109,71 +100,23 @@
 	}
 
 	.timeline {
-		padding-block: 24px 24px;
+		padding-block: 24px;
 	}
 
-	h2 {
-		font-size: 20px;
-		margin-bottom: 28px;
+	.timeline-head {
+		max-width: 620px;
+		margin-bottom: 40px;
 	}
 
-	ol {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-		row-gap: 20px;
+	.timeline-head h2 {
+		font-size: clamp(2rem, 5vw, 3.25rem);
 	}
 
-	li {
-		border-top: 2px solid var(--text);
-	}
-
-	ol a {
-		position: relative;
-		display: grid;
-		gap: 6px;
-		min-height: 44px;
-		padding: 18px 12px 12px 0;
-		text-decoration: none;
-	}
-
-	ol a::before {
-		content: '';
-		position: absolute;
-		top: -2px;
-		left: 0;
-		width: 2px;
-		height: 12px;
-		background: var(--text);
-		transition: height var(--fast) var(--ease);
-	}
-
-	ol a:hover::before {
-		height: 18px;
-	}
-
-	.year {
-		font-size: 24px;
-		line-height: 1;
-	}
-
-	.name {
+	.timeline-head p {
+		max-width: 42ch;
+		margin-top: 12px;
 		color: var(--muted);
-		font-size: 15px;
-		font-weight: 500;
-		transition: color var(--fast) var(--ease);
-	}
-
-	ol a:hover .name {
-		color: var(--text);
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-	}
-
-	ol a:active .name {
-		color: var(--amber-ink);
+		font-size: 17px;
 	}
 
 	.empty {
@@ -194,29 +137,4 @@
 		}
 	}
 
-	@media (max-width: 560px) {
-		ol {
-			grid-template-columns: minmax(0, 1fr);
-			row-gap: 0;
-		}
-
-		li {
-			border-top: 0;
-			border-left: 2px solid var(--text);
-		}
-
-		ol a {
-			grid-template-columns: 64px minmax(0, 1fr);
-			align-items: baseline;
-			padding: 12px 0 12px 16px;
-		}
-
-		ol a::before {
-			display: none;
-		}
-
-		.year {
-			font-size: 18px;
-		}
-	}
 </style>
