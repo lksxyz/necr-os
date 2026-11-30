@@ -9,7 +9,7 @@ export default Alchemy.Stack(
   "Hackathon",
   {
     providers: Cloudflare.providers(),
-    state: Cloudflare.state(),
+    state: Cloudflare.state({ workerName: "necros-state-store" }),
   },
   Effect.gen(function* () {
     // Builds the SvelteKit app (adapter-static) and serves apps/web/build

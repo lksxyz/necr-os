@@ -2,22 +2,6 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { findOS, formatMB, imageBytes, loadsInParts, osList, type RetroOS } from '#lib/os.ts';
 
-const size = fc.integer({ min: 1, max: 4_000_000_000 });
-const image = fc.record({ url: fc.constant('/images/x.img'), size });
-
-const boot = fc.record(
-	{
-		fda: image,
-		cdrom: image,
-		hda: fc.record({ url: fc.constant('/images/x.img'), size, partSize: fc.option(size, { nil: undefined }) }),
-		bzimage: image,
-		memoryMB: fc.integer({ min: 1, max: 1024 })
-	},
-	{ requiredKeys: ['memoryMB'] }
-);
-
-const machine = boot.map((b): RetroOS => ({ ...osList[0], boot: b }));
-
 describe('catalog data', () => {
 	it('is not empty', () => {
 		expect(osList.length).toBeGreaterThan(0);
@@ -47,11 +31,18 @@ describe('catalog data', () => {
 		}
 	});
 
-	it('has at least one boot medium and positive image sizes', () => {
+	it('has valid boot media and split-image metadata', () => {
 		for (const os of osList) {
 			const { fda, cdrom, hda, bzimage } = os.boot;
 			expect(fda ?? cdrom ?? hda ?? bzimage).toBeDefined();
 			for (const img of [fda, cdrom, hda, bzimage]) if (img) expect(img.size).toBeGreaterThan(0);
+			if (hda?.partSize !== undefined) {
+				expect(Number.isInteger(hda.partSize)).toBe(true);
+				expect(hda.partSize).toBeGreaterThan(0);
+				expect(hda.partSize).toBeLessThanOrEqual(hda.size);
+				expect(hda.size % hda.partSize).toBe(0);
+				expect(hda.url).toMatch(/\/\.bin$/);
+			}
 			expect(os.boot.memoryMB).toBeGreaterThan(0);
 		}
 	});
@@ -74,23 +65,32 @@ describe('findOS', () => {
 });
 
 describe('imageBytes', () => {
-	it('equals the sum of the sizes of the present images', () => {
+	it('changes by exactly the size of a replaced boot image', () => {
+		const medium = fc.constantFrom<'fda' | 'cdrom' | 'hda' | 'bzimage'>('fda', 'cdrom', 'hda', 'bzimage');
 		fc.assert(
-			fc.property(machine, (os) => {
-				const { fda, cdrom, hda, bzimage } = os.boot;
-				const expected = [fda, cdrom, hda, bzimage].reduce((n, img) => n + (img?.size ?? 0), 0);
-				expect(imageBytes(os)).toBe(expected);
-				expect(imageBytes(os)).toBeGreaterThanOrEqual(0);
+			fc.property(medium, fc.integer({ min: 1, max: 4_000_000_000 }), (key, bytes) => {
+				const withoutImage: RetroOS = { ...osList[0], boot: { memoryMB: 1 } };
+				const withImage: RetroOS = {
+					...withoutImage,
+					boot: { ...withoutImage.boot, [key]: { url: '/images/property.img', size: bytes } }
+				};
+				expect(imageBytes(withImage) - imageBytes(withoutImage)).toBe(bytes);
 			})
 		);
 	});
 });
 
 describe('loadsInParts', () => {
-	it('is true exactly when the hard disk has a non-zero partSize', () => {
+	it('changes only when a hard disk gains a positive part size', () => {
 		fc.assert(
-			fc.property(machine, (os) => {
-				expect(loadsInParts(os)).toBe(Boolean(os.boot.hda?.partSize));
+			fc.property(fc.integer({ min: 1, max: 4_000_000_000 }), fc.integer({ min: 1, max: 4_000_000_000 }), (size, partSize) => {
+				const whole: RetroOS = {
+					...osList[0],
+					boot: { memoryMB: 1, hda: { url: '/images/property.img', size } }
+				};
+				const split: RetroOS = { ...whole, boot: { ...whole.boot, hda: { ...whole.boot.hda!, partSize } } };
+				expect(loadsInParts(whole)).toBe(false);
+				expect(loadsInParts(split)).toBe(true);
 			})
 		);
 	});

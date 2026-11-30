@@ -2,6 +2,7 @@
 // Worker only opens the outbound TCP sockets it asks for.
 // @ts-expect-error provided by the Workers runtime
 import { connect } from 'cloudflare:sockets';
+import { encodePacket, isBlockedHost } from './protocol.ts';
 
 const ALLOWED_ORIGINS: string[] = [
 	'http://localhost:5173',
@@ -19,28 +20,13 @@ const CLOSE = 0x04;
 
 const REASON = { voluntary: 0x02, unexpected: 0x03, unreachable: 0x42, blocked: 0x48, throttled: 0x49 };
 
-const PRIVATE_V4 = /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
-
-function blockedHost(host: string) {
-	const h = host.toLowerCase();
-	return PRIVATE_V4.test(h) || h === 'localhost' || h.endsWith('.local') || h.includes(':');
-}
-
-function packet(type: number, stream: number, payload: Uint8Array) {
-	const out = new Uint8Array(5 + payload.length);
-	out[0] = type;
-	new DataView(out.buffer).setUint32(1, stream, true);
-	out.set(payload, 5);
-	return out;
-}
-
 const continuePacket = (stream: number) => {
 	const p = new Uint8Array(4);
 	new DataView(p.buffer).setUint32(0, BUFFER, true);
-	return packet(CONTINUE, stream, p);
+	return encodePacket(CONTINUE, stream, p);
 };
 
-const closePacket = (stream: number, reason: number) => packet(CLOSE, stream, Uint8Array.of(reason));
+const closePacket = (stream: number, reason: number) => encodePacket(CLOSE, stream, Uint8Array.of(reason));
 
 type Stream = { writer: WritableStreamDefaultWriter<Uint8Array>; socket: { close(): Promise<void> } };
 
@@ -90,7 +76,7 @@ export default {
 				const port = body[1] | (body[2] << 8);
 				const host = new TextDecoder().decode(body.subarray(3));
 				if (streams.size >= MAX_STREAMS) return send(closePacket(id, REASON.throttled));
-				if (BLOCKED_PORTS.has(port) || blockedHost(host)) return send(closePacket(id, REASON.blocked));
+				if (BLOCKED_PORTS.has(port) || isBlockedHost(host)) return send(closePacket(id, REASON.blocked));
 				try {
 					const socket = connect({ hostname: host, port });
 					streams.set(id, { writer: socket.writable.getWriter(), socket });
@@ -101,7 +87,7 @@ export default {
 							for (;;) {
 								const { value, done } = await reader.read();
 								if (done) break;
-								send(packet(DATA, id, value));
+								send(encodePacket(DATA, id, value));
 							}
 							drop(id, REASON.voluntary);
 						} catch {
