@@ -6,7 +6,6 @@
 	import { screenEffects, type ScreenEffect } from '#lib/screenRenderer.ts';
 	import type { PageProps } from './$types';
 	import { saveState, loadState, stateInfo, deleteState, type SavedInfo } from '#lib/stateStore.ts';
-	import { formatMB } from '#lib/os.ts';
 	import Save from '@lucide/svelte/icons/save';
 	import History from '@lucide/svelte/icons/history';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
@@ -80,10 +79,10 @@
 		}
 	}
 
-	async function withState(progress: string, failure: string, fn: () => Promise<void>) {
+	async function withState(failure: string, fn: () => Promise<void>) {
 		if (busy) return;
 		busy = true;
-		stateMsg = progress;
+		stateMsg = '';
 		try {
 			await fn();
 		} catch (e) {
@@ -96,25 +95,22 @@
 	}
 
 	const doSave = () =>
-		withState('Saving state', 'Could not save the state. Try again.', async () => {
+		withState('Could not save the state. Try again.', async () => {
 			const buf = await emu?.snapshot();
 			if (!buf) throw new Error('no state');
 			await saveState(os.slug, buf);
-			stateMsg = `Saved (${formatMB(buf.byteLength)} MB).`;
 		});
 
 	const doLoad = () =>
-		withState('Loading saved state', 'Could not load the saved state. Try again.', async () => {
+		withState('Could not load the saved state. Try again.', async () => {
 			const s = await loadState(os.slug);
 			if (!s) throw new Error('none');
 			await emu?.restoreSnapshot(s.buffer);
-			stateMsg = 'Loaded saved state.';
 		});
 
 	const doDelete = () =>
-		withState('Deleting saved state', 'Could not delete the saved state. Try again.', async () => {
+		withState('Could not delete the saved state. Try again.', async () => {
 			await deleteState(os.slug);
-			stateMsg = 'Deleted saved state.';
 		});
 	let view = $derived<Mode>(phase === 'running' ? mode : 'screen');
 
@@ -372,7 +368,7 @@
 	.saves {
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: 2px;
 		min-width: 0;
 	}
 

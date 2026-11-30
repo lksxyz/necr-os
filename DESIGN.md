@@ -204,7 +204,7 @@ Download progress
 
 Saved state
 
-- `Save state`, `Load state`, and an icon-only Delete button, followed by one status line in `muted`. States are stored in the browser (IndexedDB), one per machine.
+- `Save state`, `Load state`, and an icon-only Delete button, tight on one row with no gap between them. A status line in `muted` appears only when an operation fails. States are stored in the browser (IndexedDB), one per machine.
 - Load state is disabled until a state exists. Delete appears only when a state exists.
 
 Preferences
