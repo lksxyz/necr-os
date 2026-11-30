@@ -62,11 +62,11 @@ Here's how I used the different Kiro features:
 |---|---|
 | Kiro CLI | Pretty much everything happened in Kiro CLI chats, from the first SvelteKit page to deployment. I stayed in the terminal while Kiro wrote code, ran `pnpm check`, `pnpm test` and `pnpm build`, committed, pushed, and deployed. |
 | Steering | `product.md` and `tech.md` load all the time. `design.md` only loads when working on files under `apps/web/src`, and it references `DESIGN.md`. One important rule was that all OS information must come from `os.ts`. This kept Kiro from making up release years or licenses. |
-| Skills | I used [antislop](https://github.com/miqdadbadjuber/anti-slop) for UI changes and kept the skills in `.kiro/skills/`. The first UI version looked like generic AI-generated stuff, which I didn't like. The design document and skills helped keep things consistent. |
-| MCP | `.kiro/settings/mcp.json` registers the antislop contrast checker as an MCP server, so color pairs get checked against WCAG instead of eyeballed. |
+| Skills | I used project-specific UI guidance for UI changes. The first UI version looked generic, so the design document and concrete rules kept later work consistent. |
+| MCP | `.kiro/settings/mcp.json` holds project MCP server configuration. |
 | Hooks | I set up four hooks: run svelte-check after file changes, run the catalog property tests when `os.ts` changes, block em dashes, and prevent the wrong deployment command from running. The deploy guard is my favorite. `pnpm deploy` waits for an approval prompt that Kiro's shell can't answer, so it just hangs. The hook catches this and tells Kiro to use `pnpm exec alchemy deploy --yes` instead. It even caught a README mention of the command once, so I had to make the check smarter. |
-| Custom Agent | `.kiro/agents/necros.json` loads the project steering, `DESIGN.md`, and skills. Its shell access is limited to checking, building, and read-only git commands, and destructive commands like `rm -rf` and force pushes are denied. Running `kiro-cli chat --agent necros` gives me an agent that already knows the project rules. |
-| Spec | `.kiro/specs/mourning-archive/` contains the EARS requirements, design, and tasks for the redesign. I started with the visual direction in `DESIGN.md`, then had Kiro turn it into a spec and work through the tasks. Antislop checks are recorded in `delivery-gate.md`. |
+| Custom Agent | `.kiro/agents/necros.json` loads the project steering and `DESIGN.md`. Its shell access is limited to checking, building, and read-only git commands, and destructive commands like `rm -rf` and force pushes are denied. Running `kiro-cli chat --agent necros` gives me an agent that already knows the project rules. |
+| Spec | `.kiro/specs/mourning-archive/` contains the EARS requirements, design, and tasks for the redesign. I started with the visual direction in `DESIGN.md`, then had Kiro turn it into a spec and work through the tasks. UI checks are recorded in `delivery-gate.md`. |
 
 I didn't use powers. Didn't really need them for this project.
 

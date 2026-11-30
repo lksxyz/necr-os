@@ -49,4 +49,4 @@ NecrOS is entered in the Kiroween 2026 Resurrection category. The owner asked fo
 2. THE SYSTEM SHALL keep the machine page at 100vw by 100dvh with no page scroll at every width.
 3. THE SYSTEM SHALL keep every text pair at WCAG AA contrast or better, using only the tokens in DESIGN.md.
 4. THE SYSTEM SHALL self-host Gelasio italic as the fallback for Georgia italic.
-5. WHEN the change is complete, THE SYSTEM SHALL pass `pnpm check` and `pnpm build`, and the antislop Delivery Gate SHALL report no FAIL.
+5. WHEN the change is complete, THE SYSTEM SHALL pass `pnpm check` and `pnpm build`, and the UI delivery gate SHALL report no FAIL.

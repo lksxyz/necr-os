@@ -28,6 +28,6 @@ function walk(path) {
 roots.forEach(walk);
 
 if (hits.length > 0) {
-	const reason = `Em dashes are banned (DESIGN.md, antislop R-02). Replace them with a period, comma, colon, or parentheses in: ${hits.join(', ')}`;
+	const reason = `Em dashes are banned by DESIGN.md. Replace them with a period, comma, colon, or parentheses in: ${hits.join(', ')}`;
 	process.stdout.write(JSON.stringify({ decision: 'block', reason }));
 }

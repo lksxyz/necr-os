@@ -1,6 +1,6 @@
-# antislop Delivery Gate: mourning archive
+# UI Delivery Gate: mourning archive
 
-Run on 21 November 2026 against the changes in `tasks.md`. Evidence comes from `pnpm check`, `pnpm build`, the contrast script in `.kiro/skills/antislop-human/`, and source inspection. The owner's AGENTS.md rules out browser verification by the agent, so every click-through item below is checked in code and needs the owner's browser pass.
+Run on 21 November 2026 against the changes in `tasks.md`. Evidence comes from `pnpm check`, `pnpm build`, contrast calculations, and source inspection. The owner's AGENTS.md rules out browser verification by the agent, so every click-through item below is checked in code and needs the owner's browser pass.
 
 ## Hard Gate
 

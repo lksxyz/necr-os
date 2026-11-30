@@ -11,6 +11,6 @@ Follow the design direction in #[[file:DESIGN.md]] for every UI change: tokens, 
 - Controls, errors, states, and data stay literal. No theme words on buttons.
 - No cartoon horror: no ghosts, skulls, bats, cobwebs, fog, or Halloween purple and green.
 
-Run UI work through the antislop skills committed in `.kiro/skills/` (`antislop`, `antislop-ui`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`) and report their Delivery Gate. Light mode only. No em dashes in UI text.
+Light mode only. No em dashes in UI text.
 
 Planned design work is tracked as a spec in `.kiro/specs/mourning-archive/`.

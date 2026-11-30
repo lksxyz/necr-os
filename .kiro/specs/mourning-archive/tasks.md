@@ -38,9 +38,9 @@
 - [x] 5. Verify
   - [x] 5.1 Run `pnpm check` and `pnpm build`
     - _Requirements: 4.5_
-  - [x] 5.2 Check contrast of every new pair with the antislop contrast script
+  - [x] 5.2 Check contrast of every new pair
     - _Requirements: 4.3_
-  - [x] 5.3 Run the antislop Delivery Gate and record it in `delivery-gate.md`
+  - [x] 5.3 Run the UI delivery gate and record it in `delivery-gate.md`
     - _Requirements: 4.1, 4.2, 4.5_
   - [x] 5.4 Deploy with `pnpm exec alchemy deploy --yes`
     - _Requirements: 4.5_

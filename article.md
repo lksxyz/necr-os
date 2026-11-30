@@ -111,9 +111,9 @@ Everything Kiro used is committed in `.kiro/`, so a clone reproduces the same en
 | Kiro feature | What it does here |
 |---|---|
 | Steering | `product.md` and `tech.md` always load. `design.md` loads only when a file under `apps/web/src` is in play, and it pulls in `DESIGN.md` |
-| Skills | The antislop skills, vendored so the UI rules and contrast checker travel with the repo |
+| Project guidance | UI rules travel with the repo through `DESIGN.md` and steering |
 | Hooks | Type-check on save, run the catalog property tests when `os.ts` changes, block em dashes before finishing, block a deploy command that hangs |
-| Custom agent | `kiro-cli chat --agent necros` starts with the steering, the design doc, and the skills preloaded; shell access is limited to check, build, and read-only git, with destructive commands denied |
+| Custom agent | `kiro-cli chat --agent necros` starts with the steering and design doc preloaded; shell access is limited to check, build, and read-only git, with destructive commands denied |
 | Spec | `.kiro/specs/mourning-archive/` holds requirements, design, tasks, and a delivery gate for the redesign |
 
 ### Steering: rules the agent cannot forget
@@ -137,7 +137,7 @@ fileMatchPattern: "apps/web/src/**"
 ---
 ```
 
-It points at `DESIGN.md` with a file reference and requires the antislop skills for UI work. That is how "keeper lines come only from the table in DESIGN.md" and "no em dashes in UI text" stay true across dozens of edits.
+It points at `DESIGN.md` with a file reference. That is how "keeper lines come only from the table in DESIGN.md" and "no em dashes in UI text" stay true across dozens of edits.
 
 ### Hooks: the three that earned their place
 
@@ -162,7 +162,7 @@ Hooks are where Kiro stops being a chat window and starts behaving like a build 
 
 A sibling hook does the same for data: saving `os.ts` runs the property tests, so a bad slug or image size fails on the edit that introduced it.
 
-**Block em dashes before finishing.** `DESIGN.md` and the antislop rules ban the em dash in UI text and docs. On the `Stop` trigger, a small script scans the source and docs, and if it finds one, sends the agent back with the file and line list. This is a copy rule enforced by a machine instead of by my memory.
+**Block em dashes before finishing.** `DESIGN.md` bans the em dash in UI text and docs. On the `Stop` trigger, a small script scans the source and docs, and if it finds one, sends the agent back with the file and line list. This is a copy rule enforced by a machine instead of by my memory.
 
 **Guard the deploy command.** `pnpm deploy` waits for an approval prompt that a non-interactive agent shell cannot answer, so it hangs. Passing `--yes` through pnpm does not reach Alchemy either. A `PreToolUse` hook on shell calls inspects the command and blocks a real `pnpm deploy` invocation, then tells the agent to run `pnpm exec alchemy deploy --yes`.
 
@@ -175,7 +175,7 @@ The spooky redesign started as a design document, then became a spec in `.kiro/s
 - `requirements.md` in EARS style
 - `design.md` mapping each requirement to a file and a change
 - `tasks.md` as a checklist, each task pointing back at its requirement
-- `delivery-gate.md` recording the antislop gate result
+- `delivery-gate.md` recording the UI gate result
 
 A sample requirement:
 
@@ -197,9 +197,9 @@ The commit history follows the tasks: `task 3.1`, `task 3.2`, and so on. On a pr
 
 The design spec also caught things I would have missed. The new 3px border is 2px thicker per side than the old 1px border, so the spec says to cut the label padding by 2px per side, otherwise the catalog grid reflows. The divider is a pseudo-element so screen readers skip it. `Born` stays the `<dt>` for the year, so it reads as "Born, 1985".
 
-### Skills: fixing generic AI design
+### Skills: project-specific UI guidance
 
-The first UI pass looked like generic AI output. The fix was not a better prompt, it was a written direction plus a checklist. The [antislop](https://github.com/miqdadbadjuber/anti-slop) skills are vendored in `.kiro/skills/` (MIT), and the design work runs through them: contrast checks, motion limits, no gradients or glows, no invented numbers, every element has a job.
+The first UI pass looked generic. The fix was a written direction plus a checklist: contrast checks, motion limits, no gradients or glows, no invented numbers, and a job for every element.
 
 The delivery gate result for the redesign is in the repo: no FAIL, one PARTIAL waiting on my own browser check at 375px, 768px, and 1280px. That is a better review artifact than "looks good to me".
 
@@ -240,6 +240,6 @@ The live site is https://necros.kuncen.workers.dev. Start with bootBASIC: type `
 
 ## Credits
 
-NecrOS is MIT licensed. The emulator is [v86](https://github.com/copy/v86) (BSD-2-Clause). Disk images are unmodified copies from v86's image collection, and each machine's license is shown on its label and on the licenses page with a source link. The project started from a SvelteKit and Alchemy static-site starter. Fonts: Gelasio and DM Mono (SIL OFL 1.1). Icons: Lucide (ISC). The antislop skills are MIT.
+NecrOS is MIT licensed. The emulator is [v86](https://github.com/copy/v86) (BSD-2-Clause). Disk images are unmodified copies from v86's image collection, and each machine's license is shown on its label and on the licenses page with a source link. The project started from a SvelteKit and Alchemy static-site starter. Fonts: Gelasio and DM Mono (SIL OFL 1.1). Icons: Lucide (ISC).
 
 Built for Kiroween 2026, Resurrection category.
