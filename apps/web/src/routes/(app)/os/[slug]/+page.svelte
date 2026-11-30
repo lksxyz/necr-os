@@ -192,9 +192,7 @@
 						<Trash2 size={16} aria-hidden="true" />
 					</button>
 				{/if}
-				<span class="save-info" role="status">
-					{stateMsg || (saved ? `Saved ${new Date(saved.savedAt).toLocaleString()}` : '')}
-				</span>
+				<span class="save-info" role="status">{stateMsg}</span>
 			</div>
 			<div class="sound">
 				{#if effectsAvailable}
@@ -375,11 +373,16 @@
 		display: flex;
 		align-items: center;
 		gap: 4px;
+		min-width: 0;
 	}
 
 	.save-info {
+		min-width: 0;
+		overflow: hidden;
 		color: var(--muted);
 		font-size: 13px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.quiet {

@@ -313,7 +313,7 @@ Patterns
 - Hints are one sentence that tells the visitor the first thing to do: `Log in as guest. No password needed.`
 - Control labels: `Restart`, `Send Ctrl+Alt+Del`, `Fullscreen`, `Clear console`. Toggles keep one label and show their state with `aria-pressed` and a pressed fill: `Mute sound`, `Drive noise`.
 - Layout tabs: `Screen`, `Screen and console`, `Console`.
-- Saved state messages: `Saving state`, `Saved (12 MB).`, `Loading saved state`, `Loaded saved state.`, `Deleting saved state`, `Deleted saved state.`, `Not enough browser storage for this state.` Failures: `Could not save the state. Try again.`, `Could not load the saved state. Try again.`, `Could not delete the saved state. Try again.` When idle, the line shows when the state was saved: `Saved {local date and time}`.
+- Saved state messages: `Saving state`, `Saved (12 MB).`, `Loading saved state`, `Loaded saved state.`, `Deleting saved state`, `Deleted saved state.`, `Not enough browser storage for this state.` Failures: `Could not save the state. Try again.`, `Could not load the saved state. Try again.`, `Could not delete the saved state. Try again.` The status stays empty while idle.
 - Disk light: `Disk`, and `Disk busy` while reading.
 - Empty catalog: see the keeper lines.
 - Catalog count: see the catalog intro in the keeper lines.
