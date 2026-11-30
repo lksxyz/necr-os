@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline: FreeGEM, PC-MOS/386, Linux, Mobius, HelenOS</title>
+<meta name="description" content="FreeGEM, PC-MOS/386, Linux, Mobius and HelenOS on a true time scale, 1985 to 2024.">
+<style>
+:root {
+  --bg: #111215;
+  --card: #1b1c21;
+  --card-hi: #23242a;
+  --text: #f3f0e8;
+  --muted: #a8a397;
+  --rule: #3a3b42;
+  --hot: #ff6a3d;
+  --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --mono: ui-monospace, "DM Mono", "SF Mono", Menlo, Consolas, monospace;
+  --pad: clamp(16px, 3vw, 44px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 var(--sans);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: clamp(14px, 3vh, 36px) var(--pad) var(--pad);
+  row-gap: clamp(8px, 1.6vh, 20px);
+}
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--hot); cursor: pointer; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+header { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+h1 { margin: 0; font: 800 clamp(30px, 5.6vh, 60px)/0.98 var(--sans); letter-spacing: -0.02em; }
+h1 b { color: var(--hot); font-weight: 800; }
+.lede { margin: 0; max-width: 46ch; font-size: 14px; color: var(--muted); }
+
+.axis { position: relative; height: clamp(46px, 7vh, 64px); }
+.axis .bar { position: absolute; left: 0; right: 0; bottom: 14px; height: 2px; background: var(--rule); }
+.tick { position: absolute; bottom: 8px; width: 1px; height: 14px; background: var(--muted); }
+.tick span { position: absolute; bottom: 20px; left: 0; transform: translateX(-50%); font: 400 13px/1 var(--mono); color: var(--muted); }
+.dot { position: absolute; bottom: 8px; width: 14px; height: 14px; margin-left: -7px; background: var(--hot); border-radius: 50%; }
+
+.fan { display: block; width: 100%; height: clamp(26px, 5vh, 54px); margin-top: -2px; }
+.fan path { fill: none; stroke: var(--hot); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0.85; }
+
+.board { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+ol.cards {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0;
+  min-height: 0;
+}
+.card {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--card);
+  border-top: 3px solid var(--hot);
+  padding: clamp(10px, 2vh, 20px) 14px;
+  margin: 0 5px;
+  display: flex; flex-direction: column;
+  transition: background 120ms ease;
+}
+.card:hover, .card:focus-within { background: var(--card-hi); }
+.year { font: 800 clamp(34px, 5.4vw, 72px)/0.9 var(--sans); letter-spacing: -0.04em; color: var(--text); }
+.card h2 { margin: 10px 0 2px; font: 700 20px/1.15 var(--sans); }
+.card h2 a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+.meta { margin: 0 0 10px; font: 400 13px/1.4 var(--mono); color: var(--hot); }
+.maker { margin: 0 0 10px; font-size: 14px; color: var(--text); }
+.epitaph { margin: 0; font-size: 14px; color: var(--muted); }
+
+@media (min-width: 900px) { ol.cards { align-items: start; } .card { height: auto; max-height: 100%; } }
+@media (max-height: 800px) and (min-width: 900px) { .epitaph { display: none; } .lede { display: none; } }
+@media (max-height: 600px) and (min-width: 900px) { .maker { display: none; } }
+
+@media (max-width: 899px) {
+  header { display: block; }
+  .lede, .epitaph, .fan, .tick span { display: none; }
+  .axis { height: 28px; }
+  .axis .bar { bottom: 10px; }
+  .tick { bottom: 4px; }
+  .dot { bottom: 4px; width: 12px; height: 12px; margin-left: -6px; }
+  ol.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .card { margin: 0; padding: 8px 12px; }
+  .year { font-size: 30px; }
+  .card h2 { font-size: 17px; margin-top: 6px; }
+  .meta { margin-bottom: 4px; }
+  .maker { font-size: 13px; line-height: 1.3; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-width: 899px) and (max-height: 700px) { .maker { display: none; } h1 { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Five systems.<br><b>Thirty-nine years.</b></h1>
+  <p class="lede">FreeGEM, PC-MOS/386, Linux, Mobius and HelenOS on a true time scale, 1985 to 2024. Linux appears twice, as 2.6 and 6.8. Data from the NecrOS catalog.</p>
+</header>
+
+<div class="axis" aria-hidden="true" id="axis">
+  <div class="bar"></div>
+</div>
+
+<main class="board">
+  <svg class="fan" id="fan" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+  <ol class="cards" aria-label="Releases in order, 1985 to 2024">
+    <li>
+      <article class="card">
+        <div class="year"><span class="sr">Released </span>1985</div>
+        <h2><a href="https://www.seasip.info/Gem/">FreeGEM</a></h2>
+        <p class="meta">Desktop · GPL</p>
+        <p class="maker">Digital Research, opened by Caldera, run on FreeDOS</p>
+        <p class="epitaph">The GEM desktop from 1985, the windowed shell that ran on DOS before Windows caught on.</p>
+      </article>
+    </li>
+    <li>
+      <article class="card">
+        <div class="year"><span class="sr">Released </span>1987</div>
+        <h2><a href="https://github.com/roelandjansen/pcmos386v501">PC-MOS/386</a></h2>
+        <p class="meta">CLI · GPLv3</p>
+        <p class="maker">The Software Link</p>
+        <p class="epitaph">A multi-user DOS that let several terminals share one 386. This is version 5.01, opened under the GPL in 2017.</p>
+      </article>
+    </li>
+    <li>
+      <article class="card">
+        <div class="year"><span class="sr">Released </span>2003</div>
+        <h2><a href="https://www.kernel.org/">Linux 2.6</a></h2>
+        <p class="meta">CLI · GPL</p>
+        <p class="maker">Linux community</p>
+        <p class="epitaph">A small Linux 2.6 system with a BusyBox shell, booted from a 6 MB CD.</p>
+      </article>
+    </li>
+    <li>
+      <article class="card">
+        <div class="year"><span class="sr">Released </span>2004</div>
+        <h2><a href="https://sourceforge.net/projects/mobius/">Mobius</a></h2>
+        <p class="meta">Desktop · MIT</p>
+        <p class="maker">Tim Robinson</p>
+        <p class="epitaph">Release 5 of a hobby operating system for the 386, which boots from one floppy into a graphical screen.</p>
+      </article>
+    </li>
+    <li>
+      <article class="card">
+        <div class="year"><span class="sr">Released </span>2006</div>
+        <h2><a href="https://www.helenos.org/">HelenOS</a></h2>
+        <p class="meta">Desktop · BSD-3-Clause, GPL boot loader</p>
+        <p class="maker">HelenOS developers, started at Charles University in Prague</p>
+        <p class="epitaph">A microkernel system where drivers and file systems run as separate programs. This is release 0.14.1.</p>
+      </article>
+    </li>
+    <li>
+      <article class="card">
+        <div class="year"><span class="sr">Released </span>2024</div>
+        <h2><a href="https://buildroot.org/">Linux 6.8</a></h2>
+        <p class="meta">CLI · GPL</p>
+        <p class="maker">Linux community, Buildroot image from the v86 project</p>
+        <p class="epitaph">A current Linux kernel with a BusyBox shell and networking tools, in a 10 MB image.</p>
+      </article>
+    </li>
+  </ol>
+</main>
+
+<script>
+(function () {
+  var years = [1985, 1987, 2003, 2004, 2006, 2024];
+  var first = 1985, last = 2024, left = 3, span = 94;
+  var x = function (y) { return left + (y - first) / (last - first) * span; };
+  var axis = document.getElementById('axis');
+  [1990, 2000, 2010, 2020].forEach(function (y) {
+    var t = document.createElement('div');
+    t.className = 'tick';
+    t.style.left = x(y) + '%';
+    t.innerHTML = '<span>' + y + '</span>';
+    axis.appendChild(t);
+  });
+  var paths = '';
+  years.forEach(function (y, i) {
+    var d = document.createElement('div');
+    d.className = 'dot';
+    d.style.left = x(y) + '%';
+    axis.appendChild(d);
+    var c = (i + 0.5) / 6 * 100;
+    paths += '<path d="M' + x(y).toFixed(2) + ' 0 V8 L' + c.toFixed(2) + ' 28 V40"/>';
+  });
+  document.getElementById('fan').innerHTML = paths;
+})();
+</script>
+</body>
+</html>
