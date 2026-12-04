@@ -1,5 +1,6 @@
 export const repoUrl = 'https://github.com/lksxyz/necr-os';
 export const kiroUrl = `${repoUrl}/tree/main/.kiro`;
+export const kiroSiteUrl = 'https://kiro.dev/';
 export const issuesUrl = `${repoUrl}/issues`;
 export const operator = 'Fahmi Lukis';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import NoticeBar from '#lib/NoticeBar.svelte';
-	import { kiroUrl, operator, socials } from '#lib/site.ts';
+	import { kiroSiteUrl, operator, socials } from '#lib/site.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -42,7 +42,7 @@
 	<div class="foot-top">
 		<p>
 			NecrOS, kept by {operator}. Emulation by <a href="https://github.com/copy/v86">v86</a>. Built with
-			<a href={kiroUrl}>Kiro</a>.
+			<a href={kiroSiteUrl}>Kiro</a>.
 		</p>
 		<ul class="socials">
 			{#each socials as social (social.href)}
