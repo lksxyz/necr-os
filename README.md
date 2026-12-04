@@ -6,6 +6,8 @@ Live site: https://necros.kuncen.workers.dev
 
 The site is static SvelteKit: every route is prerendered and there is no API. It lives in a pnpm monorepo and deploys to Cloudflare with Alchemy v2. The design direction is in [`DESIGN.md`](DESIGN.md).
 
+The Kiro setup that built it is committed in [`.kiro/`](.kiro), and [the Kiroween section](#kiroween-2026) links every piece.
+
 ## The catalog
 
 | Machine | Year | License | Download |
@@ -14,6 +16,7 @@ The site is static SvelteKit: every route is prerendered and there is no API. It
 | PC-MOS/386 | 1987 | GPLv3 | 1.4 MB |
 | MS-DOS 4 | 1988 | MIT | 1.4 MB |
 | Oberon | 1990 | BSD-style | 24 MB |
+| ELKS 0.9.2 | 1995 | GPL | 1.4 MB |
 | FreeDOS | 1998 | GPL | 0.7 MB |
 | NewOS | 2001 | BSD-style | 1.4 MB |
 | Sanos | 2001 | BSD-style, GPL network drivers | 1.4 MB |
@@ -99,6 +102,7 @@ Everything Kiro used to build NecrOS is committed in [`.kiro/`](.kiro):
 | `.kiro/steering/product.md`, `tech.md` | Always loaded. The product rules (machine facts only from `os.ts`, the no-scroll machine page) and the stack (Svelte 5 runes, `#lib/*.ts` imports, deploy command, no lint) |
 | `.kiro/steering/design.md` | Loaded only when a file under `apps/web/src` is in play. Pulls in `DESIGN.md` with a file reference |
 | `.kiro/hooks/check-on-save.json` | After the agent saves a file in `apps/web/src`, runs svelte-check so errors show up on the edit that caused them |
+| `.kiro/hooks/test-on-catalog-edit.json` | When `os.ts` changes, runs the catalog property tests |
 | `.kiro/hooks/no-em-dash.json` | When the agent tries to finish, scans the source and docs and sends it back if an em dash slipped in |
 | `.kiro/hooks/deploy-guard.json` | Blocks the plain pnpm deploy script, which hangs on an approval prompt in an agent shell, and points the agent to `pnpm exec alchemy deploy --yes` |
 | `.kiro/agents/necros.json` | A custom agent for Kiro CLI with the steering, `DESIGN.md`, and skills preloaded, and shell permissions limited to check, build, and read-only git |

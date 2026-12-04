@@ -1,8 +1,14 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import CollectionLabel from '#lib/CollectionLabel.svelte';
 	import { osList } from '#lib/os.ts';
 
 	const byYear = [...osList].sort((a, b) => a.year - b.year);
+
+	function randomMachine() {
+		const pick = byYear[Math.floor(Math.random() * byYear.length)];
+		void goto(`/os/${pick.slug}?boot=1`);
+	}
 </script>
 
 <svelte:head>
@@ -17,6 +23,9 @@
 		{byYear.length === 1 ? 'machine rests' : 'machines rest'} here, oldest first. Each one wakes in its own
 		page.
 	</p>
+	<button class="btn btn-outline random" type="button" onclick={randomMachine}>
+		Random machine
+	</button>
 </header>
 
 {#if byYear.length === 0}
@@ -49,6 +58,10 @@
 	.head p {
 		color: var(--muted);
 		font-size: 17px;
+	}
+
+	.random {
+		justify-self: start;
 	}
 
 	.grid {

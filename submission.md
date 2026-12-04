@@ -12,9 +12,9 @@ NecrOS is a collection of old operating systems you can run in a browser tab. No
 
 Each OS has its own page that takes up the whole window. Hit **Boot**, and v86 downloads the disk image and starts the machine.
 
-The catalog has 20 machines, from FreeGEM (1985) to Linux 6.8 (2024), just to see how far we've come. In between are PC-MOS/386, MS-DOS 4, Oberon, FreeDOS, NewOS, Sanos, JX (an OS written in Java), Plan 9, Linux 2.6, KolibriOS, Mobius, HelenOS and MikeOS. There are also five programs that each fit in a single 512-byte boot sector: bootOS, bootBASIC, bootRogue, sectorforth and SectorLISP.
+The catalog has 21 machines, from FreeGEM (1985) to Linux 6.8 (2024), just to see how far we've come. In between are PC-MOS/386, MS-DOS 4, Oberon, ELKS (a fork of early Linux for 16-bit PCs), FreeDOS, NewOS, Sanos, JX (an OS written in Java), Plan 9, Linux 2.6, KolibriOS, Mobius, HelenOS and MikeOS. There are also five programs that each fit in a single 512-byte boot sector: bootOS, bootBASIC, bootRogue, sectorforth and SectorLISP.
 
-Adding another machine is pretty simple: add an entry to `os.ts` and provide its disk image.
+Adding another machine is pretty simple: add an entry to os.ts and provide its disk image. The license rules and the checks a new machine has to pass are in [CONTRIBUTING.md](https://github.com/lksxyz/necr-os/blob/main/CONTRIBUTING.md).
 
 Once a machine is running, you can:
 
@@ -62,11 +62,25 @@ Here's how I used the different Kiro features:
 |---|---|
 | Kiro CLI | Pretty much everything happened in Kiro CLI chats, from the first SvelteKit page to deployment. I stayed in the terminal while Kiro wrote code, ran `pnpm check`, `pnpm test` and `pnpm build`, committed, pushed, and deployed. |
 | Steering | `product.md` and `tech.md` load all the time. `design.md` only loads when working on files under `apps/web/src`, and it references `DESIGN.md`. One important rule was that all OS information must come from `os.ts`. This kept Kiro from making up release years or licenses. |
-| Skills | I used project-specific UI guidance for UI changes. The first UI version looked generic, so the design document and concrete rules kept later work consistent. |
-| MCP | `.kiro/settings/mcp.json` holds project MCP server configuration. |
+| Skills | I vendored UI and copy rules under `.kiro/skills/` and used them during the redesign. They were later folded into `.kiro/steering/design.md` and `DESIGN.md`, so the final tree keeps the rules and drops the vendored copies. Both steps are commits: `1f68a02` added them, `8dacd4c` removed them. |
+| MCP | A local WCAG contrast checker was registered in `.kiro/settings/mcp.json` during the redesign, so color pairs were checked instead of eyeballed. That pass is done, so the final config is empty; the registration is commit `dd24182`. |
 | Hooks | I set up four hooks: run svelte-check after file changes, run the catalog property tests when `os.ts` changes, block em dashes, and prevent the wrong deployment command from running. The deploy guard is my favorite. `pnpm deploy` waits for an approval prompt that Kiro's shell can't answer, so it just hangs. The hook catches this and tells Kiro to use `pnpm exec alchemy deploy --yes` instead. It even caught a README mention of the command once, so I had to make the check smarter. |
 | Custom Agent | `.kiro/agents/necros.json` loads the project steering and `DESIGN.md`. Its shell access is limited to checking, building, and read-only git commands, and destructive commands like `rm -rf` and force pushes are denied. Running `kiro-cli chat --agent necros` gives me an agent that already knows the project rules. |
 | Spec | `.kiro/specs/mourning-archive/` contains the EARS requirements, design, and tasks for the redesign. I started with the visual direction in `DESIGN.md`, then had Kiro turn it into a spec and work through the tasks. UI checks are recorded in `delivery-gate.md`. |
+
+##### Where to check the Kiro setup
+
+Every row above points at a committed file, not a summary written afterward.
+
+| What | Where |
+| --- | --- |
+| Always-on and path-scoped rules | [steering/product.md](https://github.com/lksxyz/necr-os/blob/main/.kiro/steering/product.md), [tech.md](https://github.com/lksxyz/necr-os/blob/main/.kiro/steering/tech.md), [design.md](https://github.com/lksxyz/necr-os/blob/main/.kiro/steering/design.md) |
+| Checks that run on save and on finish | [hooks/](https://github.com/lksxyz/necr-os/tree/main/.kiro/hooks) |
+| Agent with limited shell access | [agents/necros.json](https://github.com/lksxyz/necr-os/blob/main/.kiro/agents/necros.json) |
+| Redesign spec, requirements and delivery gate | [specs/mourning-archive/](https://github.com/lksxyz/necr-os/tree/main/.kiro/specs/mourning-archive) |
+| Order the setup arrived in | `git log --oneline -- .kiro` |
+
+Three machines to try first: [FreeGEM](https://necros.kuncen.workers.dev/os/freegem?boot=1) opens a 1985 desktop, [Linux 6.8](https://necros.kuncen.workers.dev/os/linux68?boot=1) opens a shell with real TCP, and [sectorforth](https://necros.kuncen.workers.dev/os/sectorforth?boot=1) fits in 512 bytes.
 
 I didn't use powers. Didn't really need them for this project.
 

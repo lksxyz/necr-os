@@ -299,7 +299,7 @@ Keeper lines (the full set; add new ones here before using them)
 | Catalog intro | `{n} machines rest here, oldest first. Each one wakes in its own page.` |
 | Machine page overlay, above the label before boot | `{machine name} is resting. Boot it to bring it back.` Shown only while powered off, in `stage-text` on `stage` (7.49:1), centered. |
 | 404 heading | `This grave is empty.` with body `The address may have a typo, or the machine was moved. The catalog lists every machine that rests here.` |
-| Footer credit | `NecrOS, kept by Fahmi Lukis.` |
+| Footer credit | `NecrOS, kept by Fahmi Lukis. Emulation by v86. Built with Kiro.` |
 | Empty catalog | `The archive is empty. Add a machine to src/lib/os.ts and it rests here.` |
 
 Patterns
@@ -312,6 +312,8 @@ Patterns
 - Mouse captured: `Mouse captured. Press Esc to release it.`
 - Hints are one sentence that tells the visitor the first thing to do: `Log in as guest. No password needed.`
 - Control labels: `Restart`, `Send Ctrl+Alt+Del`, `Fullscreen`, `Clear console`. Toggles keep one label and show their state with `aria-pressed` and a pressed fill: `Mute sound`, `Drive noise`.
+- Boot link: label `Copy boot link`; messages `Boot link copied.` and `Could not copy the link.`
+- Random machine: label `Random machine`; opens a catalog machine with `?boot=1`.
 - Layout tabs: `Screen`, `Screen and console`, `Console`.
 - Saved state messages: `Saving state`, `Saved (12 MB).`, `Loading saved state`, `Loaded saved state.`, `Deleting saved state`, `Deleted saved state.`, `Not enough browser storage for this state.` Failures: `Could not save the state. Try again.`, `Could not load the saved state. Try again.`, `Could not delete the saved state. Try again.` The status stays empty while idle.
 - Disk light: `Disk`, and `Disk busy` while reading.

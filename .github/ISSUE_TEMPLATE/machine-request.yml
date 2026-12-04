@@ -1,0 +1,46 @@
+name: Machine request
+description: Suggest an old operating system for the catalog
+title: "[machine] "
+labels: ["machine-request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Machine name
+      placeholder: RISC OS 3.7
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Release year
+      placeholder: "1997"
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License or redistribution terms
+      description: Link to the license. Abandonware does not qualify.
+      placeholder: https://example.org/LICENSE
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Disk image
+      description: Direct link to the image, plus any checksum upstream publishes.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What makes it worth reviving
+      description: One or two sentences. What did it do, and what does it show?
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The image is redistributable under an open license or a free release from its rights holder.
+          required: true

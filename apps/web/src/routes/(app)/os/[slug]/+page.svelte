@@ -10,6 +10,7 @@
 	import History from '@lucide/svelte/icons/history';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+	import Link from '@lucide/svelte/icons/link';
 	import Keyboard from '@lucide/svelte/icons/keyboard';
 	import Maximize from '@lucide/svelte/icons/maximize';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
@@ -122,6 +123,21 @@
 		action();
 		(document.activeElement as HTMLElement | null)?.blur();
 	}
+
+	let linkMsg = $state('');
+	let linkTimer: ReturnType<typeof setTimeout> | undefined;
+
+	async function copyBootLink() {
+		const url = `${location.origin}/os/${os.slug}?boot=1`;
+		try {
+			await navigator.clipboard.writeText(url);
+			linkMsg = 'Boot link copied.';
+		} catch {
+			linkMsg = 'Could not copy the link.';
+		}
+		clearTimeout(linkTimer);
+		linkTimer = setTimeout(() => (linkMsg = ''), 3000);
+	}
 </script>
 
 <svelte:head>
@@ -137,6 +153,10 @@
 			<span class="year mono">{os.year}</span>
 		</h1>
 		<div class="tools">
+			<button class="quiet hide-sm" type="button" onclick={() => run(() => void copyBootLink())}>
+				<Link size={16} aria-hidden="true" />Copy boot link
+			</button>
+			<span class="save-info" role="status">{linkMsg}</span>
 			{#if phase === 'running'}
 				<button class="quiet hide-sm" type="button" onclick={() => run(() => emu?.sendCtrlAltDel())}>
 					<Keyboard size={16} aria-hidden="true" />Send Ctrl+Alt+Del
